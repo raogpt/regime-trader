@@ -130,3 +130,20 @@ Note: `intel_monitor.py` used. 210 new items since 11/14. YouTube transcripts st
 | George Gammon | "Market May Not Survive What Just Happened"; "Worse Than A Crash" (title-only) | Bearish systemic | LOW |
 | Investing Simplified | "MAJOR Stock Sell-Off Begins.. (My Buy Plan)"; "Only 5 ETFs you NEED 2027" (title-only) | Selloff + dip-buy | LOW |
 | Finary / Oseille TV | Low-yield savings; ETF explainer; Huang return; Panama/Japan tax residency; foreign-account declaration (title-only) | Wealth mgmt; no UEMOA content | LOW |
+
+## 2026-12-05 — YouTube Intel
+Note: `intel_monitor.py` used. 187 new items since 11/28. YouTube transcripts are still IP-blocked (199 queued off-cloud), so YouTube rows are TITLE-ONLY and low confidence. Feeds down: FRED Blog, ETF Trends, CNBC ×2. No trade action; HMM gate unchanged. Catalysts: Huang at the House Intel panel Thu 12/10, so the 2-day HOLD covers 12/8–12/10. Fed and BOJ meetings mid-Dec (verify FOMC date). Anthropic unlock 12/15. S&P rebalance 12/21.
+
+| Channel | Video | Regime Signal | Relevance |
+|---|---|---|---|
+| Yahoo / IBD | "Review & Preview: Endless Volatility"; "S&P 500 Breaks Support" (week flat, Fri selloff) | HIGH-vol persists; the 11/28 rebound did not stabilize | HIGH — vol regime |
+| WSJ / Investing.com / SA | Nvidia delays 10-Q (material weakness); weak Huang testimony; OpenAI misses revenue targets; NVDA < $140 (−40%) | AI crisis of confidence resumes | HIGH — QQQ underweight |
+| WSJ / Investing.com | Nov payrolls negative; yields and dollar fall; earlier bets on back-to-back hikes unwound | Hawkish → growth scare | HIGH — rates/IWM mixed |
+| Yahoo (Citi) | 2027 S&P target reset; 2H27 Fed pivot | Dovish medium term | MED |
+| WSJ / Motley Fool / Yahoo | BTC < $50k (−62%), crypto market cap < $2T on encryption fears | Risk-off appetite gauge | MED-HIGH |
+| WSJ / Motley Fool (BofA FMS) | "Bond Market Flashing Warning on AI"; 31% expect a hyperscaler credit event; 12% overweight tech | Hidden credit risk | MED-HIGH |
+| WSJ | Blockbuster IPO stock supply; 23/5 trading launches; yen intervention risk before Fed/BOJ | Supply and gap risk | MED |
+| George Gammon | "Amazon… Canary In The Coal Mine"; "Michael Burry's New Warning" (title-only) | Bearish | LOW |
+| Investing Simplified | "Survive a 30% Stock Market Crash" (title-only) | High-vol expectation | LOW |
+| Bravos Research | "China… 3 Month Countdown For Gold" (title-only) | Gold | LOW |
+| Finary / Oseille TV | Bank-advisor conflicts; France downgrade risk; Mauritius tax hub; BTC holder rotation (title-only) | Wealth mgmt; Mauritius is the closest Africa item, no UEMOA | LOW |
