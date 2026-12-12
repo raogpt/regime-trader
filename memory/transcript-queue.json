@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T09:08:58Z",
+  "updated": "2026-12-12T09:09:05Z",
   "pending": [
     {
       "video_id": "X7ESsDQGffY",
@@ -1592,6 +1592,126 @@
       "lang": "EN",
       "published": "2026-12-03",
       "queued_at": "2026-12-05T09:08:58Z"
+    },
+    {
+      "video_id": "IAqC1tDjHH4",
+      "channel": "Oseille TV",
+      "title": "Robots a\u0300 0,1 dollar de l'heure, l'humain ne pourra pas rivaliser",
+      "lang": "FR",
+      "published": "2026-12-11",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "pQ_dGbovJXA",
+      "channel": "Oseille TV",
+      "title": "Dollar et roupie indienne, les deux devises de la croissance",
+      "lang": "FR",
+      "published": "2026-12-10",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "0OF8afLzLg8",
+      "channel": "Oseille TV",
+      "title": "Pe\u0301riode dore\u0301e, il ne reste que 5 ans, selon Charles Dereeper",
+      "lang": "FR",
+      "published": "2026-12-09",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "uMhWQFjHyBI",
+      "channel": "Oseille TV",
+      "title": "D\u2019\u00e9tudiant fauch\u00e9 \u00e0 vendeur Amazon FBA : 18 mois apr\u00e8s",
+      "lang": "FR",
+      "published": "2026-12-09",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "6yaRfosduWw",
+      "channel": "Oseille TV",
+      "title": "Argent, sante\u0301, temps, pourquoi Julien met l'argent en premier",
+      "lang": "FR",
+      "published": "2026-12-08",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "Y4dGTLeWsMg",
+      "channel": "Oseille TV",
+      "title": "Re\u0301sidence permanente, l'Asie contre l'Ame\u0301rique latine",
+      "lang": "FR",
+      "published": "2026-12-07",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "99zqAXvnWW4",
+      "channel": "Oseille TV",
+      "title": "Diamants bleus, jaunes, roses, 200 a\u0300 500 % en 20 ans",
+      "lang": "FR",
+      "published": "2026-12-06",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "SuYS3yFwh-M",
+      "channel": "Oseille TV",
+      "title": "Tech ame\u0301ricaine, une seule socie\u0301te\u0301 pe\u0300se plus que tout le CAC 40",
+      "lang": "FR",
+      "published": "2026-12-05",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "cAvrHdVVgLE",
+      "channel": "Bravos Research",
+      "title": "China is About To POP the AI Bubble.",
+      "lang": "EN",
+      "published": "2026-12-08",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "QRGXtzLy1Pk",
+      "channel": "Finary",
+      "title": "Pourquoi l'Inde n'arrive pas \u00e0 devenir la Chine",
+      "lang": "FR",
+      "published": "2026-12-09",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "IxVBwPtcHzI",
+      "channel": "Finary",
+      "title": "Combien garder sur son Livret A avant d'investir",
+      "lang": "FR",
+      "published": "2026-12-06",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "gjTnms9V76U",
+      "channel": "Investing Simplified (Prof G)",
+      "title": "\ud83d\udea8 URGENT: SPMO is down bad.. (Sell, Hold, Buy?)",
+      "lang": "EN",
+      "published": "2026-12-10",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "xjCjKnFV9Tc",
+      "channel": "Investing Simplified (Prof G)",
+      "title": "$300k is (still) ALL YOU NEED live off dividends FOREVER [Best Monthly Dividend ETF Portfolio 2027]",
+      "lang": "EN",
+      "published": "2026-12-08",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "Q57obm0r1y4",
+      "channel": "Investing Simplified (Prof G)",
+      "title": "\u201cBUY U.S. STOCKS IMMEDIATELY\u201d - Morgan Stanley & JP Morgan",
+      "lang": "EN",
+      "published": "2026-12-05",
+      "queued_at": "2026-12-12T09:09:05Z"
+    },
+    {
+      "video_id": "zVEtBHHrceA",
+      "channel": "George Gammon",
+      "title": "New Intel Reveals Nvidia Could Be Next...Here's Why",
+      "lang": "EN",
+      "published": "2026-12-11",
+      "queued_at": "2026-12-12T09:09:05Z"
     }
   ]
 }
