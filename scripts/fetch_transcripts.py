@@ -7,7 +7,8 @@ transcripts for. This script fetches them. YouTube blocks most datacenter
 IPs, so it must run either:
   * with a residential proxy configured (see scripts/transcript_client.py:
     WEBSHARE_PROXY_USERNAME/PASSWORD or TRANSCRIPT_PROXY_URL), or
-  * on a residential IP (home machine / self-hosted runner).
+  * on a residential IP — the free default: scripts/local/install.sh sets up
+    a twice-daily job on your own computer (scripts/local/transcript_sync.sh).
 
 Queue hygiene:
   * permanent failures (no captions, removed, private) are dropped

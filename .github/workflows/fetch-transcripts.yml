@@ -8,13 +8,10 @@ name: Fetch YouTube Transcripts
 # Alternatively set repo variable TRANSCRIPT_RUNNER=self-hosted to run on a
 # home machine (residential IP, no proxy needed) — only if a runner is online,
 # otherwise jobs queue for 24h and get cancelled.
+# Default path is FREE: scripts/local/install.sh on your own computer
+# (home IP isn't blocked). This workflow is the optional paid-proxy path,
+# so it only runs on manual trigger.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'memory/transcript-queue.json'
-  schedule:
-    - cron: '30 8 * * *'   # 08:30 UTC daily — safety net
   workflow_dispatch:
 
 permissions:
