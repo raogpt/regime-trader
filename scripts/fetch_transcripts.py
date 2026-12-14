@@ -79,8 +79,8 @@ def main() -> int:
     p.add_argument("--max-age-days", type=int, default=21, help="Drop queued videos older than this")
     p.add_argument("--max-attempts", type=int, default=5, help="Drop items after this many failed attempts")
     p.add_argument("--block-limit", type=int, default=3, help="Stop after N consecutive IP blocks")
-    p.add_argument("--limit", type=int, default=0, help="Max videos to attempt this run (0 = all)")
-    p.add_argument("--delay", type=float, default=1.5, help="Seconds between requests")
+    p.add_argument("--limit", type=int, default=25, help="Max videos to attempt this run (0 = all)")
+    p.add_argument("--delay", type=float, default=6.0, help="Seconds between requests")
     args = p.parse_args()
 
     if not YT_AVAILABLE:
