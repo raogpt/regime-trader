@@ -149,7 +149,7 @@ Note: `intel_monitor.py` used. 187 new items since 11/28. YouTube transcripts ar
 | Finary / Oseille TV | Bank-advisor conflicts; France downgrade risk; Mauritius tax hub; BTC holder rotation (title-only) | Wealth mgmt; Mauritius is the closest Africa item, no UEMOA | LOW |
 
 ## 2026-12-12 — YouTube Intel
-Note: `intel_monitor.py` used. 185 new items since 12/05. YouTube transcripts are still IP-blocked (214 queued off-cloud), so YouTube rows are TITLE-ONLY and low confidence. Feeds down: FRED Blog, ETF Trends, CNBC ×2. No trade action; HMM gate unchanged. Catalysts: Anthropic unlock 12/15, so HOLD Mon 12/14 to Tue 12/15. Oracle and Micron earnings the week of 12/14. Quad witching 12/18. Nasdaq-100 reshuffle (Anthropic in, CoreWeave out) and S&P rebalance on 12/21, so HOLD 12/17–12/21.
+Note: `intel_monitor.py` used. 185 new items since 12/05. **Revised 12/14:** the local Mac sync fetched 33 transcripts, and YouTube items without one now use their RSS description. Window coverage: 2 transcripts, 10 descriptions, 6 title-only; 31 back-filled transcripts (11/24–12/05) also analysed. Feeds down: FRED Blog, ETF Trends, CNBC ×2. No trade action; HMM gate unchanged. Catalysts: Anthropic unlock 12/15, so HOLD Mon 12/14 to Tue 12/15. Oracle and Micron earnings the week of 12/14. Quad witching 12/18. Nasdaq-100 reshuffle (Anthropic in, CoreWeave out) and S&P rebalance on 12/21, so HOLD 12/17–12/21.
 
 | Channel | Video | Regime Signal | Relevance |
 |---|---|---|---|
@@ -159,7 +159,11 @@ Note: `intel_monitor.py` used. 185 new items since 12/05. YouTube transcripts ar
 | Ritholtz | R2K +10.2% vs SPX +4.3% YTD; equal-weight gap 11.2 points | Relative IWM ≥ SPY > QQQ | MED-HIGH — rotation |
 | WSJ | Oil at a 4-month low; DXY about 100 (safe haven); BTC < $47k; Indiana bank fails on apartment debt | Cross-asset risk-off; credit stress | MED-HIGH |
 | Investing.com / Yahoo | Anthropic joins Nasdaq 100 on 12/21; Oracle and Micron earnings; quad witching | Catalyst calendar | MED — HOLD windows |
-| Investing Simplified | "SPMO is down bad"; "BUY U.S. STOCKS IMMEDIATELY" (MS/JPM) (title-only) | Momentum crash; contrarian buy | LOW |
-| George Gammon | "Nvidia Could Be Next"; "Amazon… Canary" (title-only) | Bearish | LOW |
-| Bravos Research | "China is About To POP the AI Bubble" (title-only) | Bearish QQQ | LOW |
-| Finary / Oseille TV | Livret A sizing; US tech > CAC 40; USD/INR; residency Asia vs LatAm (title-only) | Wealth mgmt; no UEMOA content | LOW |
+| George Gammon | "Amazon… Canary" (12/05, transcript): $13B dot-com-style borrowing; bear-market rallies of 50–80% trap retail | Bounces fail; HIGH vol | MED |
+| George Gammon | "Burry's New Warning" (12/03, back-filled transcript): hyperscaler CDS spreads near or above pre-collapse Lehman/Bear (ORCL 316bp, NVDA 129, META 112) | Credit stress | MED-HIGH |
+| Bravos Research | "Bubble's Final Phase" (11/26, back-filled transcript): Treasuries +7% while growth tech −15%; flight to safety as in 2000/2008/2020 | Risk-off, cycle downturn | MED-HIGH |
+| Bravos Research | Gold ×2 (11/24, 12/02, transcripts): gold −35% while M2 +$10T; 2013 analogue → liquidity rollover | Liquidity warning | MED |
+| Bravos / Gammon | "China POP AI Bubble"; "Nvidia Could Be Next" (title-only) | Bearish QQQ | LOW |
+| Investing Simplified | "Survive a 30% Crash" (transcript): don't sell; size safe money by horizon. SPMO, MS/JPM "buy" (title-only) | Behavioural; contrarian | LOW-MED |
+| Finary | France: S&P outlook negative, 2 quarters of GDP contraction (transcript); Livret A sizing (description); bank fees and advisor targets (transcript) | EUR rates risk; wealth mgmt | MED |
+| Oseille TV | Mauritius tax regime (transcript; Africa); Japan non-permanent resident; impatrié; Dereeper "5 years left", USD/INR (descriptions) | Wealth mgmt; no UEMOA | LOW-MED |
