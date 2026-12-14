@@ -1,59 +1,73 @@
-name: Fetch YouTube Transcripts (self-hosted)
+name: Fetch YouTube Transcripts
 
-# Triggers:
-#   1. When the cloud runner pushes a new/updated transcript-queue.json
-#   2. Daily safety net (catches anything missed by push trigger)
+# Drains memory/transcript-queue.json (written by the cloud intel run) into
+# memory/transcripts/. YouTube blocks datacenter IPs, so on GitHub-hosted
+# runners this NEEDS a residential proxy, set as repo secrets:
+#   WEBSHARE_PROXY_USERNAME + WEBSHARE_PROXY_PASSWORD   (Webshare "Residential")
+#   or TRANSCRIPT_PROXY_URL  (http://user:pass@host:port)
+# Alternatively set repo variable TRANSCRIPT_RUNNER=self-hosted to run on a
+# home machine (residential IP, no proxy needed) — only if a runner is online,
+# otherwise jobs queue for 24h and get cancelled.
 on:
   push:
+    branches: [main]
     paths:
       - 'memory/transcript-queue.json'
   schedule:
-    - cron: '15 8 * * *'   # 08:15 UTC daily — after the cloud intel run
-  workflow_dispatch:        # manual trigger
+    - cron: '30 8 * * *'   # 08:30 UTC daily — safety net
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-transcripts
+  cancel-in-progress: false
 
 jobs:
   fetch-transcripts:
-    # IMPORTANT: must run on your home machine / Raspberry Pi.
-    # Register it at: Settings → Actions → Runners → New self-hosted runner
-    runs-on: self-hosted
+    runs-on: ${{ vars.TRANSCRIPT_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    env:
+      WEBSHARE_PROXY_USERNAME: ${{ secrets.WEBSHARE_PROXY_USERNAME }}
+      WEBSHARE_PROXY_PASSWORD: ${{ secrets.WEBSHARE_PROXY_PASSWORD }}
+      TRANSCRIPT_PROXY_URL: ${{ secrets.TRANSCRIPT_PROXY_URL }}
 
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: main
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
 
       - name: Install dependencies
-        run: pip install youtube-transcript-api
-
-      - name: Check queue
-        id: queue_check
-        run: |
-          if [ ! -f memory/transcript-queue.json ]; then
-            echo "has_pending=false" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-          COUNT=$(python -c "import json; d=json.load(open('memory/transcript-queue.json')); print(len(d.get('pending', [])))")
-          echo "has_pending=$([ $COUNT -gt 0 ] && echo true || echo false)" >> $GITHUB_OUTPUT
-          echo "Queue has $COUNT pending transcript(s)"
+        run: pip install -q "youtube-transcript-api>=1.2"
 
       - name: Fetch transcripts
-        if: steps.queue_check.outputs.has_pending == 'true'
+        id: fetch
         run: |
-          python scripts/fetch_transcripts.py 2>&1
+          set +e
+          python scripts/fetch_transcripts.py | tee /tmp/fetch_result.json
+          rc=${PIPESTATUS[0]}
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" = "2" ]; then
+            echo "::warning::YouTube blocked this runner's IP. Add WEBSHARE_PROXY_* or TRANSCRIPT_PROXY_URL secrets."
+          fi
+          exit 0
 
-      - name: Commit and push transcripts
-        if: steps.queue_check.outputs.has_pending == 'true'
+      - name: Commit and push
         run: |
           git config user.name  "regime-trader-bot"
-          git config user.email "bot@regime-trader"
+          git config user.email "regime-trader-bot@users.noreply.github.com"
           git add memory/transcripts/ memory/transcript-queue.json
-          # Only commit if there are actual changes
-          git diff --staged --quiet || git commit -m "transcripts fetched $(date +%Y-%m-%d)"
-          git push origin HEAD
+          if git diff --staged --quiet; then
+            echo "No changes"; exit 0
+          fi
+          git commit -m "transcripts fetched $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

@@ -12,7 +12,8 @@ no IP block observed) entries. This environment's egress IP is blocked by
 YouTube/Google's bot-detection checkpoint before any transcript loads, so
 intel_monitor.py checks memory/transcripts/ for a cached transcript and
 queues anything missing to memory/transcript-queue.json for off-cloud
-fetch (see .github/workflows/fetch-transcripts.yml, self-hosted runner).
+fetch (see .github/workflows/fetch-transcripts.yml: GitHub-hosted runner +
+residential proxy secrets WEBSHARE_PROXY_USERNAME/PASSWORD or TRANSCRIPT_PROXY_URL).
 Each item in /tmp/intel.json carries `content_available` — use that flag
 directly for confidence weighting, not the `type` field alone: a few `blog`
 sources (Investing.com, Seeking Alpha — Market Currents) return

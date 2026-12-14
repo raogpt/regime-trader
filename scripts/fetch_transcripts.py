@@ -1,26 +1,39 @@
 #!/usr/bin/env python3
 """
-fetch_transcripts.py — Residential-IP transcript fetcher for regime_trader.
+fetch_transcripts.py — Drain memory/transcript-queue.json into memory/transcripts/.
 
-Designed to run on a self-hosted machine (home/Raspberry Pi) where YouTube
-does NOT block the IP. Reads a queue written by youtube_monitor.py (cloud),
-fetches transcripts, writes them to memory/transcripts/, clears the queue.
+The cloud intel run (intel_monitor.py) queues YouTube videos it couldn't get
+transcripts for. This script fetches them. YouTube blocks most datacenter
+IPs, so it must run either:
+  * with a residential proxy configured (see scripts/transcript_client.py:
+    WEBSHARE_PROXY_USERNAME/PASSWORD or TRANSCRIPT_PROXY_URL), or
+  * on a residential IP (home machine / self-hosted runner).
+
+Queue hygiene:
+  * permanent failures (no captions, removed, private) are dropped
+  * items older than --max-age-days (by publish date) are dropped
+  * items failing more than --max-attempts times are dropped
+  * after --block-limit consecutive IP blocks the run stops early
+    (no point hammering YouTube; remaining items are kept)
 
 Usage:
     python scripts/fetch_transcripts.py
-    python scripts/fetch_transcripts.py --dry-run   # show queue, don't fetch
+    python scripts/fetch_transcripts.py --dry-run
+    python scripts/fetch_transcripts.py --max-age-days 21 --limit 50
 
-Queue file:  memory/transcript-queue.json
-Output dir:  memory/transcripts/{video_id}.txt
+Exit codes: 0 = ok (incl. empty queue), 2 = stopped because IP is blocked.
 """
 
 import argparse
 import json
 import logging
-import re
 import sys
-from datetime import datetime, timezone
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from transcript_client import YT_AVAILABLE, build_api, fetch_transcript, proxy_mode  # noqa: E402
 
 logging.basicConfig(
     level=logging.INFO,
@@ -29,126 +42,126 @@ logging.basicConfig(
 )
 log = logging.getLogger("fetch_transcripts")
 
-SCRIPT_DIR   = Path(__file__).resolve().parent
-REPO_ROOT    = SCRIPT_DIR.parent
-QUEUE_PATH   = REPO_ROOT / "memory" / "transcript-queue.json"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+QUEUE_PATH = REPO_ROOT / "memory" / "transcript-queue.json"
 TRANSCRIPTS_DIR = REPO_ROOT / "memory" / "transcripts"
-MAX_CHARS    = 8000
 
-try:
-    from youtube_transcript_api import YouTubeTranscriptApi
-    YT_AVAILABLE = True
-except ImportError:
-    log.error("youtube-transcript-api not installed — run: pip install youtube-transcript-api")
-    YT_AVAILABLE = False
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def load_queue() -> list[dict]:
     if not QUEUE_PATH.exists():
-        log.info("Queue file not found — nothing to do")
         return []
-    with open(QUEUE_PATH, encoding="utf-8") as fh:
-        data = json.load(fh)
-    items = data.get("pending", [])
-    log.info("Queue has %d item(s)", len(items))
-    return items
+    return json.loads(QUEUE_PATH.read_text(encoding="utf-8")).get("pending", [])
 
 
 def save_queue(pending: list[dict]) -> None:
-    data = {
-        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "pending": pending,
-    }
-    with open(QUEUE_PATH, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, indent=2)
+    QUEUE_PATH.write_text(
+        json.dumps({"updated": now_iso(), "pending": pending}, indent=2),
+        encoding="utf-8",
+    )
 
 
-def fetch_transcript(video_id: str, lang: str) -> tuple[str | None, bool]:
-    if not YT_AVAILABLE:
-        return None, False
-
-    api = YouTubeTranscriptApi()
-    prio = [["fr"], ["en"], ["fr-FR"], ["en-US"]] if lang.upper() == "FR" \
-           else [["en"], ["fr"], ["en-US"], ["fr-FR"]]
-
-    for langs in prio:
-        try:
-            segs = api.fetch(video_id, languages=langs)
-            text = re.sub(r"\s+", " ", " ".join(s.text for s in segs)).strip()
-            return text[:MAX_CHARS], True
-        except Exception:
-            continue
-
-    # Fallback: try any available transcript
+def is_stale(item: dict, max_age_days: int) -> bool:
     try:
-        for t in api.list(video_id):
-            try:
-                segs = t.fetch()
-                text = re.sub(r"\s+", " ", " ".join(s.text for s in segs)).strip()
-                return text[:MAX_CHARS], True
-            except Exception:
-                continue
-    except Exception as exc:
-        log.info("No transcript for %s: %s", video_id, exc)
-
-    return None, False
+        pub = datetime.strptime(item.get("published", ""), "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return False
+    return datetime.now(timezone.utc) - pub > timedelta(days=max_age_days)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Fetch YouTube transcripts from queue")
-    parser.add_argument("--dry-run", action="store_true", help="Print queue without fetching")
-    args = parser.parse_args()
+def main() -> int:
+    p = argparse.ArgumentParser(description="Fetch YouTube transcripts from queue")
+    p.add_argument("--dry-run", action="store_true", help="Print queue without fetching")
+    p.add_argument("--max-age-days", type=int, default=21, help="Drop queued videos older than this")
+    p.add_argument("--max-attempts", type=int, default=5, help="Drop items after this many failed attempts")
+    p.add_argument("--block-limit", type=int, default=3, help="Stop after N consecutive IP blocks")
+    p.add_argument("--limit", type=int, default=0, help="Max videos to attempt this run (0 = all)")
+    p.add_argument("--delay", type=float, default=1.5, help="Seconds between requests")
+    args = p.parse_args()
+
+    if not YT_AVAILABLE:
+        log.error("youtube-transcript-api not installed — pip install youtube-transcript-api")
+        return 1
 
     TRANSCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
-
     pending = load_queue()
-    if not pending:
-        log.info("Nothing in queue — exiting")
-        print(json.dumps({"status": "empty", "fetched": 0, "failed": 0}))
-        return
+    log.info("Queue has %d item(s); proxy mode: %s", len(pending), proxy_mode())
+
+    # Prune before fetching: already cached or too old to matter.
+    kept, pruned_cached, pruned_stale = [], 0, 0
+    for item in pending:
+        if (TRANSCRIPTS_DIR / f"{item['video_id']}.txt").exists():
+            pruned_cached += 1
+        elif is_stale(item, args.max_age_days):
+            pruned_stale += 1
+        else:
+            kept.append(item)
+    pending = kept
 
     if args.dry_run:
-        print(json.dumps({"status": "dry_run", "pending": pending}, indent=2))
-        return
+        print(json.dumps({"status": "dry_run", "would_prune_stale": pruned_stale,
+                          "would_prune_cached": pruned_cached, "pending": pending}, indent=2))
+        return 0
 
-    still_pending = []
-    fetched, failed = 0, 0
+    api = build_api()
+    still_pending: list[dict] = []
+    fetched = unavailable = failed = 0
+    consecutive_blocks = 0
+    blocked_stop = False
 
-    for item in pending:
-        video_id = item["video_id"]
-        lang     = item.get("lang", "EN")
-        out_path = TRANSCRIPTS_DIR / f"{video_id}.txt"
-
-        # Skip if already fetched
-        if out_path.exists():
-            log.info("Already fetched: %s", video_id)
-            fetched += 1
+    for i, item in enumerate(pending):
+        if blocked_stop or (args.limit and i >= args.limit):
+            still_pending.append(item)
             continue
 
-        log.info("Fetching %s (%s) …", video_id, item.get("title", "")[:60])
-        text, ok = fetch_transcript(video_id, lang)
+        vid = item["video_id"]
+        log.info("Fetching %s (%s) …", vid, item.get("title", "")[:60])
+        text, status = fetch_transcript(api, vid, item.get("lang", "EN"))
 
-        if ok and text:
-            out_path.write_text(text, encoding="utf-8")
-            log.info("  Saved %d chars → %s", len(text), out_path.name)
+        if status == "ok":
+            (TRANSCRIPTS_DIR / f"{vid}.txt").write_text(text, encoding="utf-8")
+            log.info("  Saved %d chars", len(text))
             fetched += 1
+            consecutive_blocks = 0
+        elif status == "unavailable":
+            unavailable += 1  # permanent — drop from queue
+            consecutive_blocks = 0
         else:
-            log.warning("  FAILED: %s — kept in queue for retry", video_id)
-            still_pending.append(item)
             failed += 1
+            item["attempts"] = item.get("attempts", 0) + 1
+            item["last_error"] = status
+            item["last_attempt"] = now_iso()
+            if item["attempts"] < args.max_attempts:
+                still_pending.append(item)
+            if status == "blocked":
+                consecutive_blocks += 1
+                if consecutive_blocks >= args.block_limit:
+                    log.error("IP blocked %d times in a row — stopping. Configure a residential "
+                              "proxy (see scripts/transcript_client.py).", consecutive_blocks)
+                    blocked_stop = True
+            else:
+                consecutive_blocks = 0
+
+        time.sleep(args.delay)
 
     save_queue(still_pending)
-
     result = {
-        "status": "ok",
+        "status": "blocked" if blocked_stop else "ok",
+        "proxy_mode": proxy_mode(),
         "fetched": fetched,
+        "unavailable_dropped": unavailable,
         "failed": failed,
+        "pruned_stale": pruned_stale,
+        "pruned_cached": pruned_cached,
         "remaining_in_queue": len(still_pending),
-        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "timestamp": now_iso(),
     }
     print(json.dumps(result, indent=2))
-    log.info("Done — fetched=%d failed=%d", fetched, failed)
+    return 2 if blocked_stop and fetched == 0 else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

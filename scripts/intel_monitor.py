@@ -9,8 +9,9 @@ Usage:
 Reads memory/intel-watchlist.md, fetches each source's RSS/Atom feed, and
 outputs structured JSON for Claude to process.
 
-YouTube entries yield title + publish date from RSS; transcript text is not
-fetched live here because this environment's egress IP is caught by
+YouTube entries yield title + publish date from RSS; transcript text is
+fetched live only when a residential proxy is configured (see
+scripts/transcript_client.py), because this environment's egress IP is caught by
 YouTube/Google's bot-detection checkpoint (a redirect to
 google.com/sorry/index, i.e. a CAPTCHA wall) before any page or caption
 content loads. This is IP-reputation-based, not client-specific — curl,
@@ -18,7 +19,7 @@ requests, and headless-browser navigation all hit the same wall. Instead,
 transcript-less YouTube items are checked against a local cache
 (memory/transcripts/{video_id}.txt) and, if missing, queued to
 memory/transcript-queue.json for fetch_transcripts.py to drain on a
-residential IP (see .github/workflows/fetch-transcripts.yml, self-hosted).
+residential proxy (see .github/workflows/fetch-transcripts.yml).
 Blog entries carry their RSS-provided content (full text or teaser,
 depending on the publisher) directly, which is not affected by this block.
 """
@@ -86,6 +87,7 @@ FALLBACK_DATE_FORMATS = (
 # Locate memory/intel-watchlist.md relative to this script
 # ---------------------------------------------------------------------------
 SCRIPT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPT_DIR))
 REPO_ROOT = SCRIPT_DIR.parent
 WATCHLIST_PATH = REPO_ROOT / "memory" / "intel-watchlist.md"
 QUEUE_PATH = REPO_ROOT / "memory" / "transcript-queue.json"
@@ -94,8 +96,8 @@ TRANSCRIPTS_DIR = REPO_ROOT / "memory" / "transcripts"
 
 # ---------------------------------------------------------------------------
 # Transcript cache/queue helpers (YouTube only — off-cloud fetch via
-# fetch_transcripts.py, drained by the fetch-transcripts.yml self-hosted
-# GitHub Actions workflow since this environment's IP is blocked)
+# fetch_transcripts.py, drained by the fetch-transcripts.yml GitHub Actions
+# workflow via a residential proxy, since this environment's IP is blocked)
 # ---------------------------------------------------------------------------
 
 def load_cached_transcript(video_id: str) -> Optional[str]:
@@ -104,6 +106,43 @@ def load_cached_transcript(video_id: str) -> Optional[str]:
     if path.exists():
         text = path.read_text(encoding="utf-8").strip()
         return text if text else None
+    return None
+
+
+_live_api = None
+_live_disabled = False
+
+
+def try_live_transcript(video_id: str, lang: str) -> Optional[str]:
+    """Fetch a transcript live if a residential proxy is configured.
+
+    Without a proxy this environment's IP is blocked, so we don't even try
+    (keeps runs fast). After the first IP block we stop trying for the rest
+    of the run. Successful fetches are written to the local cache.
+    """
+    global _live_api, _live_disabled
+    if _live_disabled:
+        return None
+    try:
+        import transcript_client as tc
+    except ImportError:
+        _live_disabled = True
+        return None
+    if not tc.YT_AVAILABLE or tc.proxy_mode() == "none":
+        _live_disabled = True
+        return None
+    if _live_api is None:
+        _live_api = tc.build_api()
+        log.info("Live transcript fetch enabled (proxy mode: %s)", tc.proxy_mode())
+    text, status = tc.fetch_transcript(_live_api, video_id, lang)
+    if status == "ok" and text:
+        TRANSCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
+        (TRANSCRIPTS_DIR / f"{video_id}.txt").write_text(text, encoding="utf-8")
+        log.info("  Transcript fetched live: %s (%d chars)", video_id, len(text))
+        return text
+    if status in ("blocked", "error"):
+        log.warning("Live transcript fetch %s via proxy — disabling for this run", status)
+        _live_disabled = True
     return None
 
 
@@ -380,8 +419,9 @@ def mode_check(since_override: Optional[str], bot_context: str) -> None:
             # cache (written by fetch_transcripts.py on a residential IP)
             # before falling back to title-only — see module docstring.
             if source_type == "youtube":
-                cached = load_cached_transcript(entry["entry_id"])
-                content_excerpt = cached
+                content_excerpt = load_cached_transcript(entry["entry_id"])
+                if content_excerpt is None:
+                    content_excerpt = try_live_transcript(entry["entry_id"], lang)
 
             source_new.append(
                 {
