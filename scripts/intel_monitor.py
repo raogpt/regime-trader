@@ -64,6 +64,7 @@ except ImportError:
 CONTENT_MAX_CHARS = 8000
 FEED_TIMEOUT_SECONDS = 15
 DEFAULT_LOOKBACK_DAYS = 7
+QUEUE_MAX_AGE_DAYS = 21
 HTML_TAG_RE = re.compile(r"<[^>]+>")
 
 # Some publishers (e.g. CNBC) return 403 for the default python-requests
@@ -157,6 +158,8 @@ def update_transcript_queue(youtube_items: list[dict]) -> None:
         except Exception:
             existing = []
 
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=QUEUE_MAX_AGE_DAYS)).strftime("%Y-%m-%d")
+    existing = [it for it in existing if it.get("published", "9999") >= cutoff]
     existing_ids = {item["video_id"] for item in existing}
 
     added = 0
@@ -262,6 +265,51 @@ def clean_html(raw: Optional[str]) -> Optional[str]:
     text = HTML_TAG_RE.sub(" ", raw)
     text = re.sub(r"\s+", " ", text).strip()
     return text or None
+
+
+URL_RE = re.compile(r"https?://\S+")
+PROMO_RE = re.compile(
+    r"(check out|use code|click here|sponsor|\bad:|affiliate|% off|offer|premium|"
+    r"subscribe|newsletter|join (my|our)|our go-to platforms|follow (me|us)|"
+    r"disclaimer|not financial advice|timestamps|chapters|membership|compensated by|"
+    r"may not be available|promo|discount|link below|in bio|linkedin|instagram|tiktok|"
+    r"free trial|tracker|incogni|portfolio tracker|use my link)",
+    re.IGNORECASE,
+)
+MIN_DESCRIPTION_CHARS = 150
+
+
+def _description_chunks(text: str) -> list[str]:
+    text = text.replace("&amp;", "&")
+    chunks = re.split(r"(?<=[.!?])\s+|\s-{3,}\s*|\s(?=[\U0001F300-\U0001FAFF\u2600-\u27BF])", text)
+    return [URL_RE.sub("", c).strip(" -|:") for c in chunks]
+
+
+def channel_boilerplate(contents: list[Optional[str]]) -> set[str]:
+    """Chunks that repeat across 2+ of a channel's descriptions = template text."""
+    seen: dict[str, int] = {}
+    for text in contents:
+        if not text:
+            continue
+        for c in set(_description_chunks(text)):
+            seen[c] = seen.get(c, 0) + 1
+    return {c for c, n in seen.items() if n >= 2}
+
+
+def clean_youtube_description(text: Optional[str], boilerplate: frozenset = frozenset()) -> Optional[str]:
+    """Keep the editorial part of a YouTube description; drop promo/links.
+
+    Drops chunks that are links, promo phrases, or repeated channel template
+    text, and returns None if too little substantive text remains.
+    """
+    if not text:
+        return None
+    kept = [
+        c for c in _description_chunks(text)
+        if len(c) >= 25 and c not in boilerplate and not PROMO_RE.search(c) and not c.startswith("#")
+    ]
+    out = " ".join(kept).strip()
+    return out if len(out) >= MIN_DESCRIPTION_CHARS else None
 
 
 def parse_entry_date(entry) -> Optional[datetime]:
@@ -398,6 +446,8 @@ def mode_check(since_override: Optional[str], bot_context: str) -> None:
 
         entries = fetch_feed(feed_url)
         source_new = []
+        boilerplate = frozenset(channel_boilerplate([e["content"] for e in entries])) \
+            if source_type == "youtube" else frozenset()
 
         for entry in entries:
             pub = entry["published"]
@@ -418,10 +468,17 @@ def mode_check(since_override: Optional[str], bot_context: str) -> None:
             # YouTube: RSS never carries transcript text. Check the local
             # cache (written by fetch_transcripts.py on a residential IP)
             # before falling back to title-only — see module docstring.
+            content_kind = "article" if content_excerpt else "none"
             if source_type == "youtube":
-                content_excerpt = load_cached_transcript(entry["entry_id"])
-                if content_excerpt is None:
-                    content_excerpt = try_live_transcript(entry["entry_id"], lang)
+                transcript = load_cached_transcript(entry["entry_id"]) or \
+                    try_live_transcript(entry["entry_id"], lang)
+                if transcript:
+                    content_excerpt, content_kind = transcript, "transcript"
+                else:
+                    # Free fallback: the video description from the RSS feed
+                    # (not IP-blocked). Usually the creator's own summary.
+                    content_excerpt = clean_youtube_description(content, boilerplate)
+                    content_kind = "description" if content_excerpt else "none"
 
             source_new.append(
                 {
@@ -434,6 +491,7 @@ def mode_check(since_override: Optional[str], bot_context: str) -> None:
                     "language": lang,
                     "content_excerpt": content_excerpt,
                     "content_available": content_excerpt is not None,
+                    "content_kind": content_kind,  # transcript|description|article|none
                 }
             )
 
@@ -446,7 +504,7 @@ def mode_check(since_override: Optional[str], bot_context: str) -> None:
 
     # Queue any transcript-less YouTube items for off-cloud fetching
     update_transcript_queue(
-        [it for it in new_items if it["type"] == "youtube" and not it["content_available"]]
+        [it for it in new_items if it["type"] == "youtube" and it["content_kind"] != "transcript"]
     )
 
     output = {
