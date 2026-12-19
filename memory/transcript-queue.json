@@ -1,4 +1,125 @@
 {
-  "updated": "2026-12-19T08:00:07Z",
-  "pending": []
+  "updated": "2026-12-19T09:09:23Z",
+  "pending": [
+    {
+      "video_id": "be8zC0An8Sc",
+      "channel": "Oseille TV",
+      "title": "La France va lancer la crise en Occident",
+      "lang": "FR",
+      "published": "2026-12-18",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "khxjdYJtdrc",
+      "channel": "Oseille TV",
+      "title": "Histoire, il y a 250 ans, 90 % des gens travaillaient aux champs",
+      "lang": "FR",
+      "published": "2026-12-17",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "Wi45VQt-FXg",
+      "channel": "Oseille TV",
+      "title": "Banques centrales, plus d'or que de dette ame\u0301ricaine",
+      "lang": "FR",
+      "published": "2026-12-16",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "nrl8pKvI5cc",
+      "channel": "Oseille TV",
+      "title": "IA, Emploi, 2034 : ce qu'on ne vous dit pas sur ce qui arrive !",
+      "lang": "FR",
+      "published": "2026-12-16",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "X0yjOBAHMQE",
+      "channel": "Oseille TV",
+      "title": "Passeport africain et titre Schengen, l'astuce d'Olivier Roland",
+      "lang": "FR",
+      "published": "2026-12-15",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "EOmBBz1XSiw",
+      "channel": "Oseille TV",
+      "title": "Double nationalite\u0301, un grand pe\u0300re espagnol ou irlandais peut suffire",
+      "lang": "FR",
+      "published": "2026-12-14",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "4RTzKYLLDYM",
+      "channel": "Oseille TV",
+      "title": "Statut d'impatrie\u0301, 40 % d'impo\u0302ts en moins, selon Olivier Roland",
+      "lang": "FR",
+      "published": "2026-12-13",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "T9lxz_CYMTw",
+      "channel": "Oseille TV",
+      "title": "Salarie\u0301, le deal qui double le net apre\u0300s impo\u0302t, selon Olivier Roland",
+      "lang": "FR",
+      "published": "2026-12-12",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "UJhfGSKFzVE",
+      "channel": "Bravos Research",
+      "title": "China is About to Pull Off Something HUGE on Gold.",
+      "lang": "EN",
+      "published": "2026-12-15",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "DfFOiN_wz5E",
+      "channel": "Finary",
+      "title": "Bienvenue au tout premier Finary Day !",
+      "lang": "FR",
+      "published": "2026-12-16",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "usSylCA_BqI",
+      "channel": "Finary",
+      "title": "Faut-il vraiment une \u00e9pargne de pr\u00e9caution ?",
+      "lang": "FR",
+      "published": "2026-12-13",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "eDd4OhbOZNo",
+      "channel": "Investing Simplified (Prof G)",
+      "title": "If You're 55, This Is Your Plan To Retire by 60 (2027 Update)",
+      "lang": "EN",
+      "published": "2026-12-17",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "w5ehXSZrvBA",
+      "channel": "Investing Simplified (Prof G)",
+      "title": "\ud83d\udea8This Dip Won\u2019t Last: 5 Stocks to Buy BEFORE the 2027 Recovery \ud83d\udcc8",
+      "lang": "EN",
+      "published": "2026-12-15",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "vo2-pyOvjZ8",
+      "channel": "Investing Simplified (Prof G)",
+      "title": "\ud83d\udea8BREAKING: Stock Market is FLIPPING Fast (How to Invest for 2027)",
+      "lang": "EN",
+      "published": "2026-12-12",
+      "queued_at": "2026-12-19T09:09:23Z"
+    },
+    {
+      "video_id": "bHowSPxkmPE",
+      "channel": "George Gammon",
+      "title": "It's Official...A Housing Market Crash Just Started (Here's Why)",
+      "lang": "EN",
+      "published": "2026-12-17",
+      "queued_at": "2026-12-19T09:09:23Z"
+    }
+  ]
 }

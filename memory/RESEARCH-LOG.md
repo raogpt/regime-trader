@@ -167,3 +167,19 @@ Note: `intel_monitor.py` used. 185 new items since 12/05. **Revised 12/14:** the
 | Investing Simplified | "Survive a 30% Crash" (transcript): don't sell; size safe money by horizon. SPMO, MS/JPM "buy" (title-only) | Behavioural; contrarian | LOW-MED |
 | Finary | France: S&P outlook negative, 2 quarters of GDP contraction (transcript); Livret A sizing (description); bank fees and advisor targets (transcript) | EUR rates risk; wealth mgmt | MED |
 | Oseille TV | Mauritius tax regime (transcript; Africa); Japan non-permanent resident; impatrié; Dereeper "5 years left", USD/INR (descriptions) | Wealth mgmt; no UEMOA | LOW-MED |
+
+## 2026-12-19 — YouTube Intel
+Note: `intel_monitor.py` used (`youtube_monitor.py` is missing). 182 new items since 12/12. YouTube coverage: 11 descriptions, 4 title-only, 0 transcripts (15 queued for the local sync). Feeds down: FRED Blog, ETF Trends, CNBC ×2. No trade action; HMM gate unchanged. Catalysts: the S&P and Nasdaq-100 rebalance takes effect Mon 12/21, so 12/21 is HOLD. Christmas week has thin liquidity (half day 12/24, closed 12/25), so expect false breakouts.
+
+| Channel | Video | Regime Signal | Relevance |
+|---|---|---|---|
+| WSJ / Yahoo / IBD | Best 3 days since April 2025; Nasdaq +4.1% on 12/17; S&P reclaims 7,300 (about 6.5% below its record) | Relief rally inside HIGH vol; not yet a regime change | HIGH — vol regime |
+| Motley Fool / Yahoo | Two 3%+ S&P days within 30 days: only 9 precedents in 99 years, and the next month was usually down | HIGH-vol signature | HIGH |
+| Investing.com / Yahoo / WSJ | BoJ hikes again; global tightening; Treasuries sold; dollar up 8 weeks in a row (100.65); Fed hike expectations; Warsh unbothered by selloffs | Hawkish; IWM/QQQ headwind | HIGH — rates |
+| WSJ / Yahoo / Investing | Micron's cautious guidance; NY AG probes Nvidia; doubts over Nvidia margins; >$400B of AI bonds expected in 2027; Chanos on AI "victims" | AI fragility persists | HIGH — QQQ at 50% size |
+| Ritholtz (BofA FMS) | Cash 3.5%; managers still long; "Santa rally punt"; value pricier than growth (WSJ) | Contrarian caution | MED |
+| George Gammon | "A Housing Market Crash Just Started" (title-only) | Bearish; IWM rate risk | LOW |
+| Bravos Research | "China… HUGE on Gold" (title-only) | Gold/de-dollarisation | LOW |
+| Investing Simplified | "This Dip Won't Last"; "Market FLIPPING" (title-only); "55 → retire by 60" (description) | Contrarian risk-on; wealth mgmt | LOW |
+| Oseille TV | Dereeper: France and Japan trigger the 2027 crisis; AI and jobs, collapse in 2034. Roland: central banks' gold > UST; African CBI passport + Schengen; impatrié; Dubai freelance (descriptions) | Sovereign tail risk; wealth mgmt (Africa item, no UEMOA) | LOW-MED |
+| Finary | Emergency fund for a civil servant; Finary Day (descriptions) | Wealth mgmt | LOW |
