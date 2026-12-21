@@ -25,6 +25,10 @@ CLAUDE_BIN="$(command -v claude || true)"
 # Push-access check (dry run)
 git push --dry-run -q origin HEAD:main || { echo "No push access — run 'gh auth login' and re-run."; exit 1; }
 
+# Test BEFORE loading launchd jobs (RunAtLoad would start a sync in parallel and trip YouTube's rate limit)
+echo "Transcript test on 5 YouTube sources (home IP, 10 s apart):"
+REGIME_TRADER_DIR="$REPO" bash "$REPO/scripts/local/youtube_intel.sh" --test
+echo
 SYNC="$REPO/scripts/local/transcript_sync.sh"
 if [ "$(uname)" = "Darwin" ]; then
   PLIST="$HOME/Library/LaunchAgents/com.regime-trader.transcripts.plist"
@@ -81,6 +85,3 @@ else
   REGIME_TRADER_DIR="$REPO" bash "$SYNC" &
 fi
 echo "First sync started. Uninstall: launchctl unload ~/Library/LaunchAgents/com.regime-trader.transcripts.plist (macOS) or crontab -e (Linux)."
-echo
-echo "Transcript test on 5 YouTube sources (home IP):"
-REGIME_TRADER_DIR="$REPO" bash "$REPO/scripts/local/youtube_intel.sh" --test

@@ -44,18 +44,22 @@ sync_main || { echo "git sync failed"; exit 1; }
 # ---------------------------------------------------------------- test mode
 if [ "${1:-}" = "--test" ]; then
   "$PY" - <<'EOF'
-import sys, json, re; sys.path.insert(0, "scripts")
+import sys, re, time; sys.path.insert(0, "scripts")
 import feedparser, transcript_client as tc
 wl = open("memory/intel-watchlist.md", encoding="utf-8").read()
 ids = list(dict.fromkeys(re.findall(r"UC[0-9A-Za-z_-]{22}", wl)))[:5]
 api = tc.build_api(); ok = 0
-for cid in ids:
+for n, cid in enumerate(ids):
+    if n: time.sleep(10)  # YouTube rate-limits bursts (RequestBlocked) even on a home IP
     f = feedparser.parse(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")
     if not f.entries: print(f"-- {cid}: feed empty"); continue
     e = f.entries[0]; vid = e.yt_videoid
-    text, status = tc.fetch_transcript(api, vid, "en")
+    lang = "FR" if re.search(r"[éèêàçù]|\b(le|la|les|des|une?|pour|avec)\b", e.title, re.I) else "EN"
+    text, status = tc.fetch_transcript(api, vid, lang)
     ok += status == "ok"
-    print(f"{status:12s} {f.feed.get('title','?')[:28]:28s} {vid} {len(text or '')} chars | {(text or '')[:80]!r}")
+    print(f"{status:12s} {f.feed.get('title','?')[:28]:28s} {vid} {lang} {len(text or '')} chars | {(text or '')[:80]!r}")
+    if status == "blocked":
+        print("rate-limited by YouTube -> stop (wait ~30 min, nothing else fetching, then re-run --test)"); break
 print(f"RESULT: {ok}/{len(ids)} transcripts OK")
 EOF
   exit 0
@@ -66,7 +70,12 @@ if DONE; then echo "report for $DATE already on main — nothing to do"; exit 0;
 
 # ---------------------------------------------------------------- 1. data
 "$PY" scripts/intel_monitor.py --mode check --bot regime > "$WORK/intel.json" 2>"$WORK/check1.log" || { tail "$WORK/check1.log"; exit 1; }
-"$PY" scripts/fetch_transcripts.py --limit 0 --delay 4 || echo "fetch_transcripts had errors (continuing)"
+# fetch transcripts; if YouTube rate-limits us, wait and retry (up to 3 rounds)
+for round in 1 2 3; do
+  "$PY" scripts/fetch_transcripts.py --limit 0 --delay 10 || echo "fetch_transcripts had errors (continuing)"
+  grep -q '"last_error": "blocked"' memory/transcript-queue.json || break
+  [ "$round" -lt 3 ] && { echo "transcripts rate-limited - retry in 20 min (round $round)"; sleep 1200; }
+done
 "$PY" scripts/intel_monitor.py --mode check --bot regime > "$WORK/intel.json" 2>"$WORK/check2.log" || { tail "$WORK/check2.log"; exit 1; }
 "$PY" scripts/local/intel_digest.py "$WORK/intel.json" "$WORK/digest.md"
 NEW=$("$PY" -c "import json;print(len(json.load(open('$WORK/intel.json'))['new_items']))")

@@ -12,7 +12,7 @@ exec >>"$LOG" 2>&1
 echo "=== $(date -u +%FT%TZ) transcript sync ==="
 
 git fetch -q origin main && git checkout -q main && git reset -q --hard origin/main || { echo "git pull failed"; exit 1; }
-"$VENV/bin/python" scripts/fetch_transcripts.py
+"$VENV/bin/python" scripts/fetch_transcripts.py --delay 10
 git add memory/transcripts/ memory/transcript-queue.json
 if git diff --staged --quiet; then echo "no changes"; exit 0; fi
 git -c user.name="regime-trader-bot" -c user.email="regime-trader-bot@users.noreply.github.com" \
