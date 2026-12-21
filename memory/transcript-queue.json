@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T14:02:22Z",
+  "updated": "2026-12-21T14:12:50Z",
   "pending": [
     {
       "video_id": "axMGWgfAj_c",
@@ -7,7 +7,10 @@
       "title": "Euro : diviser sa valeur par deux pour effacer les dettes",
       "lang": "FR",
       "published": "2026-12-20",
-      "queued_at": "2026-12-21T14:02:22Z"
+      "queued_at": "2026-12-21T14:02:22Z",
+      "attempts": 1,
+      "last_error": "blocked",
+      "last_attempt": "2026-12-21T14:12:30Z"
     },
     {
       "video_id": "a9Biit8IilQ",
@@ -15,7 +18,10 @@
       "title": "IA : 20 fois moins ch\u00e8re et trois fois meilleure",
       "lang": "FR",
       "published": "2026-12-19",
-      "queued_at": "2026-12-21T14:02:22Z"
+      "queued_at": "2026-12-21T14:02:22Z",
+      "attempts": 1,
+      "last_error": "blocked",
+      "last_attempt": "2026-12-21T14:12:37Z"
     },
     {
       "video_id": "L6LyfawxMzk",
@@ -23,7 +29,10 @@
       "title": "Don\u2019t Walk Into This Trap\u2026 (Emergency Update)",
       "lang": "EN",
       "published": "2026-12-19",
-      "queued_at": "2026-12-21T14:02:22Z"
+      "queued_at": "2026-12-21T14:02:22Z",
+      "attempts": 1,
+      "last_error": "blocked",
+      "last_attempt": "2026-12-21T14:12:44Z"
     },
     {
       "video_id": "hw5gkkWonq8",
