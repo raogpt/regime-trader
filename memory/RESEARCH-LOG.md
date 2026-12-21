@@ -183,3 +183,16 @@ Note: `intel_monitor.py` used (`youtube_monitor.py` is missing). 182 new items s
 | Investing Simplified | "This Dip Won't Last"; "Market FLIPPING" (title-only); "55 → retire by 60" (description) | Contrarian risk-on; wealth mgmt | LOW |
 | Oseille TV | Dereeper: France and Japan trigger the 2027 crisis; AI and jobs, collapse in 2034. Roland: central banks' gold > UST; African CBI passport + Schengen; impatrié; Dubai freelance (descriptions) | Sovereign tail risk; wealth mgmt (Africa item, no UEMOA) | LOW-MED |
 | Finary | Emergency fund for a civil servant; Finary Day (descriptions) | Wealth mgmt | LOW |
+
+## 2026-12-21 — YouTube Intel
+Note: local run (`youtube_intel.sh` digest, 138 items). YouTube coverage: 5 transcripts / 0 descriptions / 0 title-only. No new items or fetch failed: George Gammon, IG France, Real Vision, Fed press releases, Liberty Street (NY Fed), FRED Blog, CNBC Economy. No trade action; HMM gate unchanged. Catalysts: the index rebalance takes effect Mon 12/21 and PCE is due Wed 12/23, so **HOLD 12/21–12/23**. Half day Thu 12/24, closed Fri 12/25, so liquidity is thin. Watch the new Congress seated Sun 1/3 (AI data-center ban risk) and the late-Jan FOMC (83% hike odds), both outside this week's HOLD window.
+
+| Channel | Video | Regime Signal | Relevance |
+|---|---|---|---|
+| WSJ / Yahoo / Investing.com | S&P 7,301 (+4.5% wk), Nasdaq +6.8% wk; VIX 17.55 (−29% wk); "credit fails to confirm" the rally; ES double bottom | Vol compressing: HIGH → MID candidate; await 3 stable bars | HIGH — vol regime |
+| Yahoo / Investing.com / Motley Fool / WSJ | 83% odds of a Jan Fed hike (Williams); 10y at 4.98%; CPI 3.7%; dollar firm; "global wave of rate hikes"; Warsh: no Fed put | Hawkish; IWM/QQQ duration headwind | HIGH — rates |
+| Bravos Research | "Don't Walk Into This Trap" (T): the AI ban bill and new Democratic Congress (1/3) are the #1 risk; data-center capex ~$600B; the +10% bounce is a trap; Bravos is in cash | Risk-off; QQQ policy tail | HIGH — QQQ at 50% size |
+| WSJ / Motley Fool | AI debt yield premiums are widening; Dan Niles sold Nvidia; only 3 of the Mag 7 are up in 2026; Alphabet's Gemini cost win | AI fragility persists despite the rebound | MED-HIGH — SPY > QQQ |
+| Investing Simplified | "S&P 500 by 2030" (T): +40% by 2030, but a ≥20% drawdown likely first; 10y ~5% raises the hurdle; energy/grid, healthcare, automation | Long-term bullish, near-term HIGH-vol risk | MED |
+| Oseille TV | "Euro : diviser sa valeur par deux" (T): France pensions ~300% of GDP → inflation or default; "IA 20× moins chère" (T): 2027 a jobs "carnage" | EUR sovereign tail; labour disruption | LOW-MED |
+| Finary | "Tesla avec 2 000 €/mois" (T): 25-year-old with €21k, 90% cash; DCA into MSCI World/EM via PEA; adjust goals for inflation; question de-risking to bonds | Wealth mgmt | LOW (no regime) |
