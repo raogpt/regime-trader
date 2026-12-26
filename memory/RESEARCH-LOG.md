@@ -196,3 +196,18 @@ Note: local run (`youtube_intel.sh` digest, 138 items). YouTube coverage: 5 tran
 | Investing Simplified | "S&P 500 by 2030" (T): +40% by 2030, but a ≥20% drawdown likely first; 10y ~5% raises the hurdle; energy/grid, healthcare, automation | Long-term bullish, near-term HIGH-vol risk | MED |
 | Oseille TV | "Euro : diviser sa valeur par deux" (T): France pensions ~300% of GDP → inflation or default; "IA 20× moins chère" (T): 2027 a jobs "carnage" | EUR sovereign tail; labour disruption | LOW-MED |
 | Finary | "Tesla avec 2 000 €/mois" (T): 25-year-old with €21k, 90% cash; DCA into MSCI World/EM via PEA; adjust goals for inflation; question de-risking to bonds | Wealth mgmt | LOW (no regime) |
+
+## 2026-12-26 — YouTube Intel
+Note: local run (`youtube_intel.sh` digest, 220 items). YouTube coverage: 14 transcripts / 0 descriptions / 0 title-only; 7 of the 14 are cut off at about 8,000 characters, so their conclusions were not seen. No new items or fetch failed: IG France, Real Vision, FRED Blog. No VIX level in this digest (last: 17.55 on 12/18). No trade action; HMM gate unchanged. Catalysts: the digest shows no FOMC decision or CPI for 12/28–1/1, so **no calendar HOLD**; the 12/21–12/23 HOLD has expired. Thin liquidity, closed Fri 1/1. Undated headline risk: Trump signing the chip-export bill and Beijing's retaliation. New Congress Sun 1/3: avoid new QQQ entries Thu 12/31. Next rate catalyst: late-Jan FOMC (confirm Jan jobs and CPI dates).
+
+| Channel | Video | Regime Signal | Relevance |
+|---|---|---|---|
+| WSJ / Investing.com | Santa rally window opens; US-China truce extended 6 months; Dow crosses 50,000; "From Panic to Buying In Just 1 Week" | Risk-on; supports HIGH → MID, await 3 stable bars | HIGH — vol regime |
+| CNBC / WSJ / ETF Trends | Core PCE at a 3-year high, above forecasts; 10y touched 5.032%; Fed hiked in Dec, three more expected in 2027; ECB-area and BoJ hikes | Hawkish; IWM/QQQ headwind | HIGH — rates |
+| Bravos Research | "Biggest Gold Trap" (T, cut off): real 10y 1.7% → 2.8%; 2y/10y curve 0.7% → 0.1%, near inversion; bear flattening = tighter liquidity; contrarian bullish gold | Liquidity tightening; late cycle | HIGH — IWM negative |
+| George Gammon | "Central Banks Are Now SELLING GOLD" (T, cut off): RBA sold 45% of its gold (36t); dollar "crashing up"; expects FX stress in 2027 | Dollar squeeze; risk-off tail | MED (bearish bias) |
+| Yahoo / ETF Trends | Regional banks at their weakest vs the S&P in KRE's 20 years; small/mid caps led the December sell-off; new home sales −11.1% to a 4-year low | IWM underweight; reverses the 12/12 IWM ≥ SPY read | HIGH — rotation |
+| Investing.com / WSJ / Yahoo | Chip-export bill to be signed, Beijing threatens retaliation; Nvidia −24% while the average stock leads; AI debt premiums; AI-cyberattack fear | QQQ headline risk; breadth favours SPY | HIGH — QQQ at 50% size |
+| Investing Simplified | "Best Investment… 2027" (T, cut off): broad ETFs S-tier, stocks A, bonds B; "STOP Investing & Retire Rich" (T, cut off): Coast FIRE in real terms | None (wealth mgmt) | LOW |
+| Finary | France ×2 (T): only euro economy to shrink over a year; rescue cost €1,270B vs €500B fund capacity; election spring 2027. Finary Day (T, cut off): cash at 2.84%, free tracking from Jan | EUR sovereign tail; wealth mgmt | MED |
+| Oseille TV | 7 videos (T): sell French property, move to USD, soft capital controls in 2–3 years; "States don't get past 2035"; under $500k earn rather than trade; 3 business/lifestyle, 1 jobs | EUR tail, unsourced; no UEMOA | LOW |
