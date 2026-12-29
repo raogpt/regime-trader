@@ -8,6 +8,7 @@ Used by youtube_intel.sh so the headless Claude run only needs Read access
 """
 import json
 import sys
+import textwrap
 from collections import Counter
 
 src, dst = sys.argv[1], sys.argv[2]
@@ -23,7 +24,10 @@ out.append(f"Sources with no new items / failed: {', '.join(d.get('no_new_items'
 out += ["", "## YouTube (full content)", ""]
 for i in yt:
     out.append(f"### [{i.get('content_kind')}] {i['source']} — {i['title']} ({i['published'][:10]}) id={i['entry_id']}")
-    out.append((i.get("content_excerpt") or "(title only)").strip())
+    # Full transcripts are one huge line: wrap them so the Read tool can page through to the end.
+    text = (i.get("content_excerpt") or "(title only)").strip()
+    out += [w for ln in text.splitlines() for w in (textwrap.wrap(ln, 500) or [""])]
+    out.append("[end of item]")
     out.append("")
 out += ["## Blogs / news", ""]
 for i in blogs:

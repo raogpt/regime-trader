@@ -38,8 +38,6 @@ from typing import Optional
 
 log = logging.getLogger("transcript_client")
 
-MAX_CHARS = 8000
-
 try:
     from youtube_transcript_api import YouTubeTranscriptApi
     from youtube_transcript_api import _errors as yt_errors
@@ -105,7 +103,7 @@ def build_api():
 
 
 def _join(segments) -> str:
-    return re.sub(r"\s+", " ", " ".join(s.text for s in segments)).strip()[:MAX_CHARS]
+    return re.sub(r"\s+", " ", " ".join(s.text for s in segments)).strip()
 
 
 def fetch_transcript(api, video_id: str, lang: str = "EN") -> tuple[Optional[str], str]:
